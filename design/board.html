@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NotchBoard — Mac design board</title>
+<style>
+:root{
+  --sans:-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  --round:"SF Pro Rounded",-apple-system,sans-serif;
+  --serif:"New York",Georgia,serif;
+  --g1:#7CF2C2; --amber:#FFB547; --red:#FF5E57; --blue:#5AA9FF; --violet:#B48CFF; --pink:#FF7AB6;
+  --t2:rgba(255,255,255,.62); --t3:rgba(255,255,255,.38); --hair:rgba(255,255,255,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:#0C0D12;color:#fff;-webkit-font-smoothing:antialiased}
+svg{display:block}
+
+.board{width:2600px;padding:90px 100px 100px;background:
+  radial-gradient(1100px 700px at 0% 0%,#1E2240 0%,transparent 60%),
+  radial-gradient(900px 700px at 100% 100%,#2A1838 0%,transparent 60%),#0C0D12}
+.head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px}
+.brand{display:flex;gap:24px;align-items:center}
+.logo{width:88px;height:88px;border-radius:22px;background:linear-gradient(160deg,#2C2F3D,#0E0F14);border:1px solid #3A3D4E;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.logo:before{content:"";position:absolute;left:18px;right:18px;top:0;height:22px;background:#000;border-radius:0 0 12px 12px;box-shadow:0 0 0 1px #2A2C38}
+.logo:after{content:"";position:absolute;left:30px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--g1);box-shadow:20px 0 0 var(--amber)}
+h1{font-family:var(--serif);font-size:74px;letter-spacing:-1.5px;font-weight:700}
+.head p{color:#A9ACC4;font-size:24px;margin-top:6px}
+.meta{text-align:right;color:#8E91AE;font-size:19px;line-height:1.7}
+.meta b{color:#fff;font-weight:600}
+.sw{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
+.sw i{width:32px;height:32px;border-radius:9px;display:block;border:1px solid rgba(255,255,255,.15)}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.cell.wide{grid-column:1/-1}
+#s6,#s8{order:2}#s9{order:3}#s7{order:1}#s1,#s2,#s3,#s4,#s5{order:0}
+.wide#s9 .scene{height:420px}
+.cap{display:flex;gap:16px;align-items:baseline;margin:22px 4px 0}
+.cap .no{font-family:var(--round);font-weight:700;color:var(--amber);font-size:20px}
+.cap b{font-family:var(--serif);font-size:30px}
+.cap span{color:#8E91AE;font-size:19px}
+.note{color:#6E7190;text-align:center;font-size:18px;margin-top:70px}
+
+.scene{position:relative;width:1172px;height:520px;border-radius:22px;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(255,255,255,.07),0 40px 90px rgba(0,0,0,.55)}
+.wide .scene{width:2400px;height:520px}
+.wall{position:absolute;inset:0;background:
+  radial-gradient(60% 90% at 20% 110%,#FF8A5B 0%,transparent 60%),
+  radial-gradient(55% 80% at 85% 100%,#7B5CFF 0%,transparent 60%),
+  radial-gradient(70% 70% at 50% 40%,#2B3A78 0%,transparent 70%),
+  linear-gradient(180deg,#141A3A,#1F1640)}
+.wall.b{background:
+  radial-gradient(60% 90% at 80% 110%,#2FD6A0 0%,transparent 60%),
+  radial-gradient(55% 80% at 10% 100%,#3F7BFF 0%,transparent 60%),
+  linear-gradient(180deg,#0D1E2E,#10273A)}
+.menubar{position:absolute;left:0;right:0;top:0;height:38px;background:rgba(18,18,26,.42);backdrop-filter:blur(30px);
+  display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:14px;font-weight:500;color:rgba(255,255,255,.92)}
+.menubar .l{display:flex;gap:22px;align-items:center}
+.menubar .l b{font-weight:700}
+.menubar .r{display:flex;gap:18px;align-items:center}
+.apple{width:14px;height:16px;border-radius:7px 7px 6px 6px;background:rgba(255,255,255,.92)}
+.capsule{width:34px;height:18px;border-radius:9px;border:1.6px solid rgba(255,255,255,.9);position:relative}
+.capsule:after{content:"";position:absolute;left:6px;right:6px;top:3px;height:5px;border-radius:3px;background:#fff}
+.capsule.on{background:rgba(255,255,255,.22)}
+.batt{width:26px;height:13px;border:1.5px solid rgba(255,255,255,.9);border-radius:4px;position:relative}
+.batt:after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:70%;background:#fff;border-radius:1.5px}
+.window{position:absolute;background:rgba(32,33,42,.72);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.tl{display:flex;gap:8px;padding:14px}.tl i{width:12px;height:12px;border-radius:50%;display:block;background:#FF5F57}.tl i:nth-child(2){background:#FEBC2E}.tl i:nth-child(3){background:#28C840}
+.skel{height:10px;border-radius:5px;background:rgba(255,255,255,.08);margin:14px 18px}
+
+/* island: pure black, flush with top edge, concave ears */
+.island{position:absolute;top:0;left:50%;transform:translateX(-50%);background:#000;color:#fff;z-index:5}
+.island:before,.island:after{content:"";position:absolute;top:0;width:14px;height:14px}
+.island:before{left:-14px;background:radial-gradient(circle at 0 100%,transparent 13.5px,#000 14px)}
+.island:after{right:-14px;background:radial-gradient(circle at 100% 100%,transparent 13.5px,#000 14px)}
+.mini{height:38px;border-radius:0 0 14px 14px;display:flex;align-items:center;justify-content:space-between;padding:0 12px}
+.art{width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,#FF7AB6,#7B5CFF 60%,#2FD6A0)}
+.art.lg{width:96px;height:96px;border-radius:18px;box-shadow:0 18px 40px rgba(180,90,255,.35);flex:none}
+.wave{display:flex;gap:2.5px;align-items:center;height:18px}
+.wave i{width:3px;border-radius:2px;background:var(--pink);display:block}
+.big{border-radius:0 0 32px 32px;padding:10px 26px 22px}
+.glow{box-shadow:0 22px 60px rgba(0,0,0,.6)}
+
+.tabs{display:flex;justify-content:space-between;align-items:center;height:34px;margin-bottom:16px}
+.tabs .tg{display:flex;gap:4px}
+.tabs .t{width:34px;height:30px;border-radius:9px;display:grid;place-items:center;color:var(--t3)}
+.tabs .t.on{background:rgba(255,255,255,.12);color:#fff}
+
+.row{display:flex;gap:22px;align-items:center}
+.ttl{font-size:19px;font-weight:650;letter-spacing:-.2px}
+.sub{font-size:14px;color:var(--t2);margin-top:3px}
+.prog{height:5px;border-radius:3px;background:rgba(255,255,255,.14);margin-top:14px;position:relative}
+.prog i{position:absolute;left:0;top:0;bottom:0;width:42%;border-radius:3px;background:#fff}
+.prog i:after{content:"";position:absolute;right:-5px;top:-3.5px;width:12px;height:12px;border-radius:50%;background:#fff}
+.times{display:flex;justify-content:space-between;font-size:11.5px;color:var(--t3);margin-top:7px;font-family:var(--round);font-weight:600}
+.ctrls{display:flex;gap:30px;align-items:center;justify-content:center}
+.pp{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.src{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--g1);display:flex;gap:6px;align-items:center}
+.src i{width:7px;height:7px;border-radius:50%;background:var(--g1);display:block}
+
+.ev{display:flex;gap:14px;align-items:center;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.05);margin-bottom:8px}
+.ev .bar{width:4px;height:36px;border-radius:2px}
+.ev b{font-size:15px;font-weight:600;display:block}
+.ev small{font-size:12.5px;color:var(--t2)}
+.ev .when{margin-left:auto;font-family:var(--round);font-size:13px;font-weight:700;padding:5px 10px;border-radius:9px}
+.lbl{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--t3);margin:0 2px 9px}
+
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.stat{background:rgba(255,255,255,.05);border-radius:16px;padding:14px 10px;text-align:center}
+.ring{width:66px;height:66px;margin:0 auto 10px;border-radius:50%;position:relative;display:grid;place-items:center}
+.ring:after{content:"";position:absolute;inset:7px;border-radius:50%;background:#0D0D10}
+.ring span{position:relative;z-index:1;font-family:var(--round);font-weight:700;font-size:16px}
+.stat b{font-size:13px;font-weight:600;display:block}
+.stat small{font-size:11.5px;color:var(--t2)}
+.spark{height:56px;margin:5px auto 15px;width:100%}
+
+.wx{display:flex;gap:22px;align-items:center}
+.temp{font-family:var(--round);font-size:62px;font-weight:300;letter-spacing:-2px;line-height:1}
+.hours{display:flex;gap:6px}
+.hr{flex:1;text-align:center;padding:9px 0;border-radius:14px;background:rgba(255,255,255,.05);font-size:12px;color:var(--t2)}
+.hr b{display:block;color:#fff;font-family:var(--round);font-size:15px;margin-top:4px}
+.hr .e{font-size:19px;margin-top:4px}
+.hr.now{background:rgba(90,169,255,.2);color:#BFDCFF}
+
+.timer{display:flex;align-items:center;gap:30px}
+.tring{width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--amber) 0 59%,rgba(255,255,255,.1) 0);position:relative;display:grid;place-items:center;flex:none}
+.tring:after{content:"";position:absolute;inset:9px;border-radius:50%;background:#000}
+.tring div{position:relative;z-index:1;text-align:center}
+.tring b{font-family:var(--round);font-size:38px;font-weight:600;letter-spacing:-1px;display:block}
+.tring small{font-size:12px;color:var(--t2)}
+.presets{display:flex;gap:10px;margin-top:14px}
+.pre{padding:10px 18px;border-radius:14px;background:rgba(255,255,255,.07);font-family:var(--round);font-weight:700;font-size:16px;text-align:center}
+.pre small{display:block;font-size:11px;color:var(--t2);font-weight:600;font-family:var(--sans)}
+.pre.on{background:var(--amber);color:#1A1200}.pre.on small{color:rgba(26,18,0,.65)}
+.btnrow{display:flex;gap:10px;margin-top:14px}
+.btn{height:38px;padding:0 18px;border-radius:12px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;background:rgba(255,255,255,.1)}
+.btn.w{background:#fff;color:#000}
+
+.alert{height:84px;border-radius:0 0 30px 30px;display:flex;align-items:center;gap:16px;padding:18px 24px 14px}
+.aico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none}
+.alert b{font-size:16px;font-weight:650;display:block}
+.alert small{font-size:13px;color:var(--t2)}
+.alert .end{margin-left:auto;font-family:var(--round);font-weight:700;font-size:22px}
+.pbar{position:absolute;left:26px;right:26px;bottom:7px;height:3px;border-radius:2px;background:rgba(255,255,255,.1)}
+.pbar i{display:block;height:100%;width:65%;border-radius:2px;background:rgba(255,255,255,.5)}
+
+.srow{display:flex;justify-content:space-between;align-items:center;padding:11px 18px;border-top:1px solid var(--hair);font-size:14px}
+.srow small{display:block;color:var(--t2);font-size:12px;margin-top:2px}
+.tog{width:38px;height:22px;border-radius:11px;background:#30D158;position:relative;flex:none}
+.tog:after{content:"";position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff}
+.sel{padding:5px 10px;border-radius:7px;background:rgba(255,255,255,.1);font-size:13px}
+.menu{position:absolute;top:42px;width:240px;padding:6px;border-radius:12px;background:rgba(40,41,52,.86);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.12);font-size:13.5px;z-index:6;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.menu div{padding:7px 10px;border-radius:6px;display:flex;justify-content:space-between}
+.menu div.hl{background:#3478F6}
+.menu hr{border:0;border-top:1px solid rgba(255,255,255,.1);margin:5px 8px}
+.menu kbd{font-family:var(--sans);color:var(--t2)}
+.cursor{position:absolute;width:20px;height:28px;z-index:9}
+.pin{position:absolute;left:0;right:0;bottom:46px;text-align:center;font-size:19px;color:rgba(255,255,255,.78)}
+.pin > div{display:inline-flex;gap:12px;align-items:center;background:rgba(0,0,0,.38);padding:14px 22px;border-radius:16px;backdrop-filter:blur(10px)}
+.slot{position:relative;height:38px;width:520px;margin:0 auto}
+.slotcap{color:rgba(255,255,255,.8);font-size:17px;margin-top:34px;text-align:center}
+.slotcap b{font-family:var(--round);color:var(--amber);margin-right:8px}
+
+body.one{background:#0C0D12}
+body.one .board{padding:0;width:auto;background:none}
+body.one .head,body.one .cap,body.one .note{display:none}
+body.one .grid{display:block}
+body.one .cell{display:none}
+body.one .cell.show{display:block}
+body.one .scene{border-radius:0;box-shadow:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-music" viewBox="0 0 24 24"><path fill="currentColor" d="M9 18.5a3 3 0 1 1-2-2.83V5.5l12-2.5v12a3 3 0 1 1-2-2.83V7.4L9 9.1z"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></g></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></g></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M10 2.5h4"/></g></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path fill="currentColor" d="M6 5h2v14H6zM20 5v14L9 12z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path fill="currentColor" d="M16 5h2v14h-2zM4 5v14l11-7z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M13 2 4 14h6l-1 8 9-12h-6z"/></symbol>
+    <symbol id="i-cursor" viewBox="0 0 20 28"><path d="M2 2v21l5.5-5 3.5 8 3.6-1.6-3.5-7.8H18z" fill="#000" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="board">
+  <div class="head">
+    <div class="brand"><div class="logo"></div>
+      <div><h1>NotchBoard</h1><p>Your Mac's notch, turned into a live island · macOS 13+ · design board v1</p></div></div>
+    <div class="meta"><b>SF Pro</b> text, <b>SF Pro Rounded</b> numbers · pure black island that melts into the notch<br>One colour per job: music pink, timer amber, events blue, alerts red, calm green<br>
+      <div class="sw"><i style="background:#000"></i><i style="background:#FF7AB6"></i><i style="background:#FFB547"></i><i style="background:#5AA9FF"></i><i style="background:#7CF2C2"></i><i style="background:#B48CFF"></i><i style="background:#FF5E57"></i></div></div>
+  </div>
+
+  <div class="grid">
+
+    <!-- 1 collapsed states -->
+    <div class="cell wide" id="s1">
+      <div class="scene">
+        <div class="wall"></div>
+        <div class="menubar" style="justify-content:flex-start"><div class="l"><span class="apple"></span><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span></div></div>
+        <div style="position:absolute;top:130px;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr)">
+          <div><div class="slot"><div class="island mini glow" style="width:300px">
+              <div class="art"></div><div class="wave"><i style="height:8px"></i><i style="height:15px"></i><i style="height:11px"></i><i style="height:18px"></i><i style="height:7px"></i><i style="height:13px"></i></div></div></div>
+            <div class="slotcap"><b>A</b>Music playing: cover left, live bars right</div></div>
+          <div><div class="slot"><div class="island mini glow" style="width:310px">
+              <svg width="18" height="18" style="color:var(--amber)"><use href="#i-timer"/></svg><span style="font-family:var(--round);font-weight:700;color:var(--amber);font-size:15px">14:52</span></div></div>
+            <div class="slotcap"><b>B</b>Timer running: time left</div></div>
+          <div><div class="slot"><div class="island mini glow" style="width:330px">
+              <span style="width:9px;height:9px;border-radius:50%;background:var(--blue);display:block;margin-left:4px"></span><span style="font-family:var(--round);font-weight:700;color:var(--blue);font-size:14px">in 8 min</span></div></div>
+            <div class="slotcap"><b>C</b>Event within 10 minutes: countdown</div></div>
+          <div><div class="slot"><div class="island mini glow" style="width:300px">
+              <span style="font-size:13.5px;font-weight:600">☀️ 24°</span><span style="font-size:13px;font-weight:700;color:var(--g1);font-family:var(--round)">82%</span></div></div>
+            <div class="slotcap"><b>D</b>Nothing going on: weather + battery</div></div>
+        </div>
+        <div class="pin"><div>Only one shows at a time, in this order: <b style="color:var(--amber)">Timer</b> › <b style="color:var(--blue)">Event soon</b> › <b style="color:var(--pink)">Music</b> › <b style="color:var(--g1)">Weather &amp; battery</b></div></div>
+      </div>
+      <div class="cap"><span class="no">01</span><b>Resting on the notch</b><span>Four collapsed states on either side of the camera; the most important one wins</span></div>
+    </div>
+
+    <!-- 2 music -->
+    <div class="cell" id="s2">
+      <div class="scene">
+        <div class="wall"></div>
+        <div class="menubar"><div class="l"><span class="apple"></span><b>Safari</b><span>File</span><span>Edit</span><span>View</span></div><div class="r"><span class="capsule"></span><span class="batt"></span><span>Tue 6 Jan 9:41</span></div></div>
+        <div class="window" style="left:90px;top:220px;width:990px;height:340px"><div class="tl"><i></i><i></i><i></i></div><div class="skel" style="width:60%"></div><div class="skel" style="width:80%"></div><div class="skel" style="width:40%"></div></div>
+        <div class="island big glow" style="width:640px">
+          <div class="tabs"><div class="tg"><span class="t on"><svg width="17" height="17"><use href="#i-music"/></svg></span><span class="t"><svg width="17" height="17"><use href="#i-cal"/></svg></span><span class="t"><svg width="17" height="17"><use href="#i-sun"/></svg></span></div><div class="tg"><span class="t"><svg width="17" height="17"><use href="#i-chip"/></svg></span><span class="t"><svg width="17" height="17"><use href="#i-timer"/></svg></span></div></div>
+          <div class="row">
+            <div class="art lg"></div>
+            <div style="flex:1">
+              <div class="src"><i></i>Playing in Spotify</div>
+              <div class="ttl" style="margin-top:6px">Late Night Drive</div>
+              <div class="sub">Example Artist · Neon Roads</div>
+              <div class="prog"><i></i></div>
+              <div class="times"><span>1:38</span><span>-2:14</span></div>
+            </div>
+          </div>
+          <div class="ctrls" style="margin-top:12px">
+            <svg width="22" height="22" style="color:var(--t2)"><use href="#i-prev"/></svg>
+            <span class="pp"><svg width="20" height="20" style="color:#000"><use href="#i-pause"/></svg></span>
+            <svg width="22" height="22" style="color:var(--t2)"><use href="#i-next"/></svg>
+          </div>
+        </div>
+        <svg class="cursor" style="left:610px;top:160px"><use href="#i-cursor"/></svg>
+      </div>
+      <div class="cap"><span class="no">02</span><b>Hover — Music</b><span>Spotify or Apple Music: play, pause, next, previous</span></div>
+    </div>
+
+    <!-- 3 calendar -->
+    <div class="cell" id="s3">
+      <div class="scene">
+        <div class="wall b"></div>
+        <div class="menubar"><div class="l"><span class="apple"></span><b>Xcode</b><span>File</span><span>Edit</span><span>View</span></div><div class="r"><span class="capsule"></span><span class="batt"></span><span>Tue 6 Jan 9:41</span></div></div>
+        <div class="island big glow" style="width:640px">
+          <div class="tabs"><div class="tg"><span class="t"><svg width="17" height="17"><use href="#i-music"/></svg></span><span class="t on"><svg width="17" height="17"><use href="#i-cal"/></svg></span><span class="t"><svg width="17" height="17"><use href="#i-sun"/></svg></span></div><div class="tg"><span class="t"><svg width="17" height="17"><use href="#i-chip"/></svg></span><span class="t"><svg width="17" height="17"><use href="#i-timer"/></svg></span></div></div>
+          <div class="lbl">Next up · today &amp; tomorrow</div>
+          <div class="ev"><span class="bar" style="background:var(--blue)"></span><div><b>Design review</b><small>10:00 – 10:30 · Work</small></div><span class="when" style="background:rgba(90,169,255,.18);color:var(--blue)">in 19 min</span></div>
+          <div class="ev"><span class="bar" style="background:var(--violet)"></span><div><b>Lunch with Nadia</b><small>13:00 – 14:00 · Personal</small></div><span class="when" style="color:var(--t2)">13:00</span></div>
+          <div class="ev" style="margin-bottom:0"><span class="bar" style="background:var(--g1)"></span><div><b>Gym</b><small>Tomorrow · 07:00</small></div><span class="when" style="color:var(--t2)">Wed</span></div>
+        </div>
+        <svg class="cursor" style="left:650px;top:190px"><use href="#i-cursor"/></svg>
+      </div>
+      <div class="cap"><span class="no">03</span><b>Hover — Calendar</b><span>The next 3 events from today and tomorrow</span></div>
+    </div>
+
+    <!-- 4 weather -->
+    <div class="cell" id="s4">
+      <div class="scene">
+        <div class="wall"></div>
+        <div class="menubar"><div class="l"><span class="apple"></span><b>Notes</b><span>File</span><span>Edit</span><span>Format</span></div><div class="r"><span class="capsule"></span><span class="batt"></span><span>Tue 6 Jan 9:41</span></div></div>
+        <div class="island big glow" style="width:640px">
+          <div class="tabs"><div class="tg"><span class="t"><svg width="17" height="17"><use href="#i-music"/></svg></span><span class="t"><svg width="17" height="17"><use href="#i-cal"/></svg></span><span class="t on"><svg width="17" height="17"><use href="#i-sun"/></svg></span></div><div class="tg"><span class="t"><svg width="17" height="17"><use href="#i-chip"/></svg></span><span class="t"><svg width="17" height="17"><use href="#i-timer"/></svg></span></div></div>
+          <div class="wx">
+            <div style="font-size:56px;line-height:1">☀️</div>
+            <div><div class="temp">24°</div><div class="sub" style="margin-top:6px">Dhaka · Clear · H 27° L 16°</div></div>
+            <div style="margin-left:auto;text-align:right;font-size:12px;color:var(--t3);line-height:1.5">City from your Mac's<br>time zone · change<br>it in Settings</div>
+          </div>
+          <div class="hours" style="margin-top:18px">
+            <div class="hr now">Now<div class="e">☀️</div><b>24°</b></div><div class="hr">11<div class="e">☀️</div><b>25°</b></div><div class="hr">12<div class="e">🌤</div><b>26°</b></div><div class="hr">13<div class="e">🌤</div><b>27°</b></div><div class="hr">14<div class="e">⛅️</div><b>27°</b></div><div class="hr">15<div class="e">⛅️</div><b>26°</b></div><div class="hr">16<div class="e">🌥</div><b>25°</b></div><div class="hr">17<div class="e">🌅</div><b>23°</b></div>
+          </div>
+        </div>
+        <svg class="cursor" style="left:560px;top:200px"><use href="#i-cursor"/></svg>
+      </div>
+      <div class="cap"><span class="no">04</span><b>Hover — Weather</b><span>Now plus the next hours, city picked automatically</span></div>
+    </div>
+
+    <!-- 5 system -->
+    <div class="cell" id="s5">
+      <div class="scene">
+        <div class="wall b"></div>
+        <div class="menubar"><div class="l"><span class="apple"></span><b>Terminal</b><span>Shell</span><span>Edit</span><span>View</span></div><div class="r"><span class="capsule"></span><span class="batt"></span><span>Tue 6 Jan 9:41</span></div></div>
+        <div class="island big glow" style="width:700px">
+          <div class="tabs"><div class="tg"><span class="t"><svg width="17" height="17"><use href="#i-music"/></svg></span><span class="t"><svg width="17" height="17"><use href="#i-cal"/></svg></span><span class="t"><svg width="17" height="17"><use href="#i-sun"/></svg></span></div><div class="tg"><span class="t on"><svg width="17" height="17"><use href="#i-chip"/></svg></span><span class="t"><svg width="17" height="17"><use href="#i-timer"/></svg></span></div></div>
+          <div class="stats">
+            <div class="stat"><div class="ring" style="background:conic-gradient(var(--g1) 0 23%,rgba(255,255,255,.08) 0)"><span>23%</span></div><b>CPU</b><small>8 cores</small></div>
+            <div class="stat"><div class="ring" style="background:conic-gradient(var(--violet) 0 61%,rgba(255,255,255,.08) 0)"><span>61%</span></div><b>Memory</b><small>9.8 of 16 GB</small></div>
+            <div class="stat"><div class="ring" style="background:conic-gradient(var(--blue) 0 48%,rgba(255,255,255,.08) 0)"><span>48%</span></div><b>Disk</b><small>253 GB free</small></div>
+            <div class="stat"><svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0 40 V30 L10 26 L20 28 L30 18 L40 22 L50 12 L60 16 L70 8 L80 14 L90 10 L100 6 V40z" fill="rgba(255,181,71,.16)"/><path d="M0 30 L10 26 L20 28 L30 18 L40 22 L50 12 L60 16 L70 8 L80 14 L90 10 L100 6" fill="none" stroke="#FFB547" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><b>↓ 12.4 MB/s</b><small>↑ 860 KB/s</small></div>
+            <div class="stat"><div class="ring" style="background:conic-gradient(var(--g1) 0 82%,rgba(255,255,255,.08) 0)"><span>82%</span></div><b>Battery</b><small>5 h 10 m left</small></div>
+          </div>
+        </div>
+        <svg class="cursor" style="left:700px;top:210px"><use href="#i-cursor"/></svg>
+      </div>
+      <div class="cap"><span class="no">05</span><b>Hover — System</b><span>CPU, memory, disk, internet speed, battery</span></div>
+    </div>
+
+    <!-- 6 timer -->
+    <div class="cell" id="s6">
+      <div class="scene">
+        <div class="wall"></div>
+        <div class="menubar"><div class="l"><span class="apple"></span><b>Figma</b><span>File</span><span>Edit</span><span>View</span></div><div class="r"><span class="capsule"></span><span class="batt"></span><span>Tue 6 Jan 9:41</span></div></div>
+        <div class="island big glow" style="width:640px">
+          <div class="tabs"><div class="tg"><span class="t"><svg width="17" height="17"><use href="#i-music"/></svg></span><span class="t"><svg width="17" height="17"><use href="#i-cal"/></svg></span><span class="t"><svg width="17" height="17"><use href="#i-sun"/></svg></span></div><div class="tg"><span class="t"><svg width="17" height="17"><use href="#i-chip"/></svg></span><span class="t on"><svg width="17" height="17"><use href="#i-timer"/></svg></span></div></div>
+          <div class="timer">
+            <div class="tring"><div><b>14:52</b><small>of 25 min</small></div></div>
+            <div>
+              <div class="ttl">Focus timer</div><div class="sub">Ends at 9:56 · the notch will tell you</div>
+              <div class="presets"><span class="pre">5<small>min</small></span><span class="pre">15<small>min</small></span><span class="pre on">25<small>min</small></span></div>
+              <div class="btnrow"><span class="btn w"><svg width="14" height="14"><use href="#i-pause"/></svg>Pause</span><span class="btn">Reset</span></div>
+            </div>
+          </div>
+        </div>
+        <svg class="cursor" style="left:520px;top:230px"><use href="#i-cursor"/></svg>
+      </div>
+      <div class="cap"><span class="no">06</span><b>Hover — Timer</b><span>5, 15 and 25 minute presets with a live ring</span></div>
+    </div>
+
+    <!-- 7 alerts -->
+    <div class="cell wide" id="s7">
+      <div class="scene">
+        <div class="wall b"></div>
+        <div class="menubar" style="justify-content:flex-start"><div class="l"><span class="apple"></span><b>Mail</b><span>File</span><span>Edit</span><span>View</span><span>Mailbox</span></div></div>
+        <div style="position:absolute;top:130px;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr)">
+          <div><div class="slot"><div class="island alert glow" style="width:500px">
+            <span class="aico" style="background:rgba(124,242,194,.16);color:var(--g1)"><svg width="22" height="22"><use href="#i-bolt"/></svg></span><div><b>Charging</b><small>Full in about 1 h 20 m</small></div><span class="end" style="color:var(--g1)">64%</span><div class="pbar"><i></i></div></div></div></div>
+          <div><div class="slot"><div class="island alert glow" style="width:500px">
+            <span class="aico" style="background:rgba(255,94,87,.16);color:var(--red);font-weight:800;font-family:var(--round)">20</span><div><b>Battery low</b><small>Plug in soon · about 40 min left</small></div><span class="end" style="color:var(--red)">20%</span><div class="pbar"><i style="width:40%"></i></div></div></div></div>
+          <div><div class="slot"><div class="island alert glow" style="width:500px">
+            <span class="aico" style="background:rgba(90,169,255,.16);color:var(--blue)"><svg width="22" height="22"><use href="#i-cal"/></svg></span><div><b>Design review</b><small>Starts at 10:00 · Work</small></div><span class="end" style="color:var(--blue)">5 min</span><div class="pbar"><i style="width:80%"></i></div></div></div></div>
+          <div><div class="slot"><div class="island alert glow" style="width:500px">
+            <span class="aico" style="background:rgba(255,181,71,.16);color:var(--amber)"><svg width="22" height="22"><use href="#i-timer"/></svg></span><div><b>Time's up</b><small>25 min focus timer finished</small></div><span class="end" style="color:var(--amber)">00:00</span><div class="pbar"><i style="width:20%"></i></div></div></div></div>
+        </div>
+        <div class="pin"><div>The island grows by itself for <b style="color:#fff">4 seconds</b>; the thin line shows the time left, then it tucks back into the notch</div></div>
+      </div>
+      <div class="cap"><span class="no">07</span><b>Live alerts</b><span>Charger in or out, battery at 20%, event soon, timer done</span></div>
+    </div>
+
+    <!-- 8 settings -->
+    <div class="cell" id="s8">
+      <div class="scene">
+        <div class="wall"></div>
+        <div class="menubar"><div class="l"><span class="apple"></span><b>Finder</b><span>File</span><span>Edit</span></div><div class="r"><span class="capsule on"></span><span class="batt"></span><span>Tue 6 Jan 9:41</span></div></div>
+        <div class="island mini" style="width:300px"><div class="art"></div><div class="wave"><i style="height:8px"></i><i style="height:15px"></i><i style="height:11px"></i><i style="height:18px"></i><i style="height:7px"></i></div></div>
+        <div class="menu" style="left:850px"><div style="color:var(--t2);font-size:12px">NotchBoard 1.0</div><hr><div class="hl">Settings… <kbd style="color:#fff">⌘,</kbd></div><div>Start 25 min timer</div><div>Pause music</div><hr><div>Quit NotchBoard <kbd>⌘Q</kbd></div></div>
+        <div class="window" style="left:90px;top:80px;width:440px;padding-bottom:6px">
+          <div style="display:flex;align-items:center"><div class="tl"><i></i><i></i><i></i></div><b style="font-size:14px;margin-left:100px">NotchBoard Settings</b></div>
+          <div class="srow"><div>Open at login</div><span class="tog"></span></div>
+          <div class="srow"><div>Weather city<small>Auto from time zone</small></div><span class="sel">Dhaka ▾</span></div>
+          <div class="srow"><div>Music app<small>Whichever is playing</small></div><span class="sel">Auto ▾</span></div>
+          <div class="srow"><div>Alerts<small>Charger, battery 20%, events, timer</small></div><span class="tog"></span></div>
+          <div class="srow"><div>Open on hover<small>Wait before the island opens</small></div><span class="sel">0.2 s ▾</span></div>
+          <div class="srow"><div>Temperature</div><span class="sel">°C ▾</span></div>
+        </div>
+      </div>
+      <div class="cap"><span class="no">08</span><b>Menu bar &amp; Settings</b><span>The capsule icon holds Settings, quick actions and Quit</span></div>
+    </div>
+
+    <!-- 9 no notch -->
+    <div class="cell wide" id="s9">
+      <div class="scene">
+        <div class="wall b"></div>
+        <div class="menubar"><div class="l"><span class="apple"></span><b>Finder</b><span>File</span><span>Edit</span><span>View</span></div><div class="r"><span class="capsule"></span><span class="batt"></span><span>Tue 6 Jan 9:41</span></div></div>
+        <div class="island" style="width:240px;height:30px;border-radius:0 0 12px 12px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:13px">
+          <div class="art" style="width:18px;height:18px;border-radius:5px"></div><b style="font-family:var(--round)">9:41</b><span style="font-family:var(--round);color:var(--g1);font-weight:700">82%</span></div>
+        <div style="position:absolute;left:0;right:0;top:180px;text-align:center">
+          <div style="font-family:var(--serif);font-size:36px">No notch? Still works.</div>
+          <div style="color:rgba(255,255,255,.72);font-size:17px;margin-top:12px;line-height:1.55">On an iMac, an older MacBook or an external display, NotchBoard draws<br>a slim black bar at the top centre with the clock in the middle.<br>Hover it and the same island opens.</div>
+        </div>
+      </div>
+      <div class="cap"><span class="no">09</span><b>Macs without a notch</b><span>A slim top bar with the clock in the middle</span></div>
+    </div>
+
+  </div>
+  <p class="note">Song, events, city and numbers are example content for the mockup.</p>
+</div>
+<script>
+const id = location.hash.slice(1);
+if (id) { document.body.classList.add('one'); document.getElementById(id).classList.add('show'); }
+</script>
+</body>
+</html>
