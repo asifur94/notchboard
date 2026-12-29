@@ -11,6 +11,7 @@ Please report security problems privately through GitHub: the repo's **Security*
 | Calendars (asks first) | Show your next events | Stays on the Mac |
 | Automation for Spotify / Music (asks first) | Show and control the song | Stays on the Mac |
 | Battery, CPU, memory, disk, network counters | System tab and speed meter | Stays on the Mac |
+| Internet on/off, sound output device name, plugged-in drive name | Alerts | Stays on the Mac |
 | `geocoding-api.open-meteo.com`, `api.open-meteo.com` | Weather | Only the city name you set |
 | `*.scdn.co`, `*.spotifycdn.com` | Spotify cover art | Only the cover link Spotify gives |
 

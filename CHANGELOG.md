@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0
+
+- More alerts in the notch: a new song (with its cover), internet lost or back, AirPods / headphones / speakers switching, a drive plugged in or removed, and the disk almost full.
+- New alert animation: the island springs open with a glow in the alert's colour, the icon pops in with a ripple, the words slide in one after another, and a coloured line runs out the time.
+- Alerts now wait their turn instead of cutting each other off.
+- Settings: turn each kind of alert on or off.
+
 ## 1.1.0
 
 - App icon: the black island growing out of the notch, with a cover, music bars and a progress line.

@@ -24,6 +24,7 @@ final class AppModel {
     let agenda = AgendaService()
     let weather = WeatherService()
     let timer = TimerService()
+    let notify = NotifyService()
 }
 
 @MainActor
@@ -43,6 +44,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         model.system.start()
         model.media.start()
         model.agenda.start()
+        model.notify.start(media: model.media, system: model.system)
         model.settings.$city
             .debounce(for: .seconds(0.8), scheduler: RunLoop.main)
             .sink { [weak self] city in self?.model.weather.load(city: city) }
@@ -58,6 +60,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         model.agenda.onAlert = show
         model.timer.onAlert = show
         model.media.allowedPlayers = { settings.musicChoice.players }
+        model.notify.onAlert = show
+        model.notify.wants = { settings.wants($0) }
         // Track position is only polled while the panel is open.
         island.$expanded
             .removeDuplicates()

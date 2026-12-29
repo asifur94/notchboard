@@ -14,12 +14,17 @@ enum Metrics {
 }
 
 /// A short message the island shows by itself, then hides.
-struct Peek: Equatable {
+struct Peek: Equatable, Identifiable {
+    let id = UUID()
     var icon: String
     var title: String
     var detail: String
     var value: String
     var color: Color
+    /// A picture instead of the icon, such as the album cover for a new song.
+    var image: NSImage? = nil
+    /// Optional 0...1 meter under the text, such as the battery level.
+    var level: Double? = nil
 }
 
 /// The sections of the open island, in the order of the tab bar.
@@ -52,8 +57,27 @@ final class IslandState: ObservableObject {
 
     var openSettings: () -> Void = {}
     private var peekToken = 0
+    private var waiting: [Peek] = []
 
+    /// Alerts line up: each one gets its full time, then the next slides in.
     func show(_ message: Peek) {
+        // The same alert twice in a row is noise; keep only the newest.
+        waiting.removeAll { $0.title == message.title }
+        if let current = peek, current.title == message.title {
+            present(message)
+            return
+        }
+        waiting.append(message)
+        if waiting.count > 4 { waiting.removeFirst(waiting.count - 4) }
+        if peek == nil { presentNext() }
+    }
+
+    private func presentNext() {
+        guard !waiting.isEmpty else { return }
+        present(waiting.removeFirst())
+    }
+
+    private func present(_ message: Peek) {
         peekToken += 1
         let token = peekToken
         peek = message
@@ -62,6 +86,11 @@ final class IslandState: ObservableObject {
             try? await Task.sleep(nanoseconds: UInt64(Metrics.peekSeconds * 1_000_000_000))
             guard let self = self, self.peekToken == token else { return }
             self.peek = nil
+            guard !self.waiting.isEmpty else { return }
+            // A short breath so the island visibly closes before the next one.
+            try? await Task.sleep(nanoseconds: 450_000_000)
+            guard self.peek == nil else { return }
+            self.presentNext()
         }
     }
 

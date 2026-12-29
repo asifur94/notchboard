@@ -37,6 +37,9 @@ final class AppSettings: ObservableObject {
     @Published var idleInfo: Bool { didSet { save(idleInfo, "idleInfo") } }
     @Published var idleShows: IdleInfo { didSet { save(idleShows.rawValue, "idleShows") } }
     @Published var alerts: Bool { didSet { save(alerts, "alerts") } }
+    @Published var alertMusic: Bool { didSet { save(alertMusic, "alertMusic") } }
+    @Published var alertNetwork: Bool { didSet { save(alertNetwork, "alertNetwork") } }
+    @Published var alertDevices: Bool { didSet { save(alertDevices, "alertDevices") } }
     @Published var hoverDelay: Double { didSet { save(hoverDelay, "hoverDelay") } }
     @Published var musicChoice: MusicChoice { didSet { save(musicChoice.rawValue, "musicChoice") } }
     @Published private(set) var launchAtLogin: Bool
@@ -53,6 +56,9 @@ final class AppSettings: ObservableObject {
         fahrenheit = store.bool(forKey: "fahrenheit")
         idleInfo = store.object(forKey: "idleInfo") as? Bool ?? true
         alerts = store.object(forKey: "alerts") as? Bool ?? true
+        alertMusic = store.object(forKey: "alertMusic") as? Bool ?? true
+        alertNetwork = store.object(forKey: "alertNetwork") as? Bool ?? true
+        alertDevices = store.object(forKey: "alertDevices") as? Bool ?? true
         idleShows = IdleInfo(rawValue: store.string(forKey: "idleShows") ?? "") ?? .weather
         let delay = store.object(forKey: "hoverDelay") as? Double ?? 0.2
         hoverDelay = Self.hoverChoices.contains(delay) ? delay : 0.2
@@ -76,6 +82,16 @@ final class AppSettings: ObservableObject {
             loginError = error.localizedDescription
         }
         launchAtLogin = SMAppService.mainApp.status == .enabled
+    }
+
+    func wants(_ kind: NotifyKind) -> Bool {
+        guard alerts else { return false }
+        switch kind {
+        case .music: return alertMusic
+        case .network: return alertNetwork
+        case .devices: return alertDevices
+        case .system: return true
+        }
     }
 
     func temperature(_ celsius: Double) -> String {
@@ -119,13 +135,21 @@ struct SettingsView: View {
                 Picker("Open on hover after", selection: $settings.hoverDelay) {
                     ForEach(AppSettings.hoverChoices, id: \.self) { Text(String(format: "%.1f s", $0)).tag($0) }
                 }
-                Toggle("Alerts: charger, battery 20%, events, timer", isOn: $settings.alerts)
+                Toggle("Alerts in the notch", isOn: $settings.alerts)
                 Toggle("Show something when idle", isOn: $settings.idleInfo)
                 Picker("When idle, show", selection: $settings.idleShows) {
                     ForEach(IdleInfo.allCases) { Text($0.label).tag($0) }
                 }
                 .disabled(!settings.idleInfo)
             }
+            Section("Alerts in the notch") {
+                Text("Always: charger, battery 20%, events starting, timer done, disk almost full")
+                    .font(.caption).foregroundColor(.secondary)
+                Toggle("New song", isOn: $settings.alertMusic)
+                Toggle("Internet lost or back", isOn: $settings.alertNetwork)
+                Toggle("AirPods, speakers and drives", isOn: $settings.alertDevices)
+            }
+            .disabled(!settings.alerts)
             Section("Privacy") {
                 Text("Your calendar, music and system details stay on this Mac. Only the city name is sent to Open-Meteo for the weather, and Spotify covers are loaded from Spotify.")
                     .font(.caption)
@@ -134,6 +158,6 @@ struct SettingsView: View {
             }
         }
         .formStyle(.grouped)
-        .frame(width: 440, height: 520)
+        .frame(width: 440, height: 640)
     }
 }

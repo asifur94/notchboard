@@ -54,6 +54,11 @@ struct IslandView: View {
         reduceMotion ? .easeOut(duration: 0.15) : .spring(response: 0.36, dampingFraction: 0.8)
     }
 
+    /// Alerts get a little more bounce, like the island on iPhone.
+    private var peekMotion: Animation {
+        reduceMotion ? .easeOut(duration: 0.15) : .spring(response: 0.46, dampingFraction: 0.68)
+    }
+
     var body: some View {
         let size = island.size
         let corner: CGFloat = island.expanded ? 30 : (island.peek != nil ? 26 : 12)
@@ -64,11 +69,13 @@ struct IslandView: View {
                 .background(shape.fill(Color.black))
                 .clipShape(shape)
                 .shadow(color: .black.opacity(island.expanded ? 0.45 : 0), radius: 18, y: 10)
+                .shadow(color: (island.peek?.color ?? .clear).opacity(island.peek != nil && !island.expanded ? 0.35 : 0),
+                        radius: 22, y: 6)
             Spacer(minLength: 0)
         }
         .frame(width: Metrics.panel.width, height: Metrics.panel.height, alignment: .top)
         .animation(motion, value: island.expanded)
-        .animation(motion, value: island.peek)
+        .animation(peekMotion, value: island.peek)
         .animation(motion, value: island.wingsVisible)
         .foregroundColor(.white)
         .environment(\.colorScheme, .dark)
@@ -86,6 +93,11 @@ struct IslandView: View {
                 if let peek = island.peek {
                     PeekView(peek: peek, started: island.peekStarted)
                         .frame(height: Metrics.peekBody)
+                        .id(peek.id)
+                        .transition(.asymmetric(
+                            insertion: .opacity,
+                            removal: .opacity.combined(with: .scale(scale: 0.94, anchor: .top))
+                        ))
                 }
             }
             .transition(.opacity)
@@ -95,40 +107,91 @@ struct IslandView: View {
 
 // MARK: - Alert that grows out by itself
 
+/// The island springs open, the icon pops in with a soft pulse of its colour,
+/// the words slide in one after another, and a thin line runs out the time.
+/// Motion is worked out from the time since the alert began, so no view state is needed.
 struct PeekView: View {
     let peek: Peek
     let started: Date
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        VStack(spacing: 0) {
+        TimelineView(.animation(minimumInterval: 1.0 / 60)) { context in
+            let t = context.date.timeIntervalSince(started)
+            frame(t: reduceMotion ? 10 : t, left: 1 - t / Metrics.peekSeconds)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private func frame(t: Double, left: Double) -> some View {
+        let pop = spring(t, delay: 0.05, speed: 11, wobble: 0.38)
+        let words = spring(t, delay: 0.12, speed: 13, wobble: 0.15)
+        let value = spring(t, delay: 0.2, speed: 12, wobble: 0.3)
+        return VStack(spacing: 0) {
             HStack(spacing: 12) {
-                Image(systemName: peek.icon)
-                    .font(.system(size: 15, weight: .semibold))
-                    .foregroundColor(peek.color)
-                    .frame(width: 32, height: 32)
-                    .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(peek.color.opacity(0.16)))
+                badge(t: t, pop: pop)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(peek.title).font(.system(size: 13.5, weight: .semibold))
                     Text(peek.detail).font(.system(size: 11.5)).foregroundColor(Palette.dim)
                 }
                 .lineLimit(1)
+                .opacity(min(1, words))
+                .offset(x: (1 - words) * 16)
                 Spacer(minLength: 8)
-                Text(peek.value)
-                    .font(.system(size: 19, weight: .bold, design: .rounded))
-                    .foregroundColor(peek.color)
-                    .monospacedDigit()
+                if !peek.value.isEmpty {
+                    Text(peek.value)
+                        .font(.system(size: 19, weight: .bold, design: .rounded))
+                        .foregroundColor(peek.color)
+                        .monospacedDigit()
+                        .opacity(min(1, value))
+                        .scaleEffect(0.6 + 0.4 * value, anchor: .trailing)
+                }
             }
             .padding(.horizontal, 22)
             Spacer(minLength: 4)
-            // Thin line that runs out while the alert is showing.
-            TimelineView(.animation(minimumInterval: 0.05)) { context in
-                let left = 1 - context.date.timeIntervalSince(started) / Metrics.peekSeconds
-                Bar(value: left, color: Color.white.opacity(0.5), height: 2.5)
-            }
-            .padding(.horizontal, 26)
-            .padding(.bottom, 6)
+            Bar(value: left, color: peek.color.opacity(0.75), height: 2.5)
+                .padding(.horizontal, 26)
+                .padding(.bottom, 6)
+                .opacity(min(1, max(0, (t - 0.25) * 4)))
         }
     }
+
+    private func badge(t: Double, pop: Double) -> some View {
+        ZStack {
+            // Two rings of the alert's colour ripple out once from behind the icon.
+            ForEach(0..<2, id: \.self) { ring in
+                let p = min(1, max(0, (t - 0.12 - Double(ring) * 0.22) / 0.9))
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .stroke(peek.color, lineWidth: 2)
+                    .scaleEffect(1 + 0.9 * easeOut(p))
+                    .opacity(p > 0 && p < 1 ? 0.7 * (1 - p) : 0)
+            }
+            if let image = peek.image {
+                Image(nsImage: image).resizable().scaledToFill()
+                    .frame(width: 32, height: 32)
+                    .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+            } else {
+                Image(systemName: peek.icon)
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundColor(peek.color)
+                    .frame(width: 32, height: 32)
+                    .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(peek.color.opacity(0.16)))
+            }
+        }
+        .frame(width: 32, height: 32)
+        .scaleEffect(0.3 + 0.7 * pop)
+        .rotationEffect(.degrees(-25 * (1 - pop)))
+        .opacity(min(1, pop * 2))
+    }
+
+    /// 0 before the delay, then a springy rise to 1 with a little overshoot.
+    private func spring(_ t: Double, delay: Double, speed: Double, wobble: Double) -> Double {
+        let x = t - delay
+        guard x > 0 else { return 0 }
+        return 1 - exp(-x * speed * (1 - wobble) * 0.9) * cos(x * speed * wobble * 2.2)
+    }
+
+    private func easeOut(_ p: Double) -> Double { 1 - pow(1 - p, 3) }
 }
 
 // MARK: - Closed island

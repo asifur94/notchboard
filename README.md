@@ -22,7 +22,8 @@ This builds the app, puts it in Applications and opens it. Apple's Command Line 
 
 - Closed, the island shows one thing beside the camera, in this order: a running timer, an event in the next 10 minutes, the song playing, then weather and battery (or a live network speed meter, picked in Settings).
 - Move the pointer onto the notch to open it. Tabs: Music, Calendar, Weather, System, Timer.
-- Charger in or out, battery at 20%, an event about to start and a finished timer pop out for 4 seconds.
+- Alerts pop out of the notch for 4 seconds with a springy animation: charger in or out, battery at 20%, an event about to start, a finished timer, a new song, internet lost or back, AirPods or speakers switching, a drive plugged in, and the disk almost full. Each kind can be turned off in Settings.
+- Notifications from other apps (Mail, WhatsApp and so on) stay in Notification Centre: macOS does not let ordinary apps read them.
 - The capsule icon in the menu bar has Settings, a 25 minute timer, play/pause and Quit.
 
 The first time, macOS asks for Calendar access and for permission to control Spotify or Music. Allow them for those tabs to work. Video in a browser is not shown, since macOS does not share that with ordinary apps.
