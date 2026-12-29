@@ -1,0 +1,24 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build universal app
+        run: bash scripts/build.sh --universal
+      - name: Check signature and entitlements
+        run: |
+          codesign --verify --strict --verbose=2 build/NotchBoard.app
+          codesign -d --entitlements - build/NotchBoard.app

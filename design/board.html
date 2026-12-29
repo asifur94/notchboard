@@ -156,7 +156,7 @@ h1{font-family:var(--serif);font-size:74px;letter-spacing:-1.5px;font-weight:700
 .cursor{position:absolute;width:20px;height:28px;z-index:9}
 .pin{position:absolute;left:0;right:0;bottom:46px;text-align:center;font-size:19px;color:rgba(255,255,255,.78)}
 .pin > div{display:inline-flex;gap:12px;align-items:center;background:rgba(0,0,0,.38);padding:14px 22px;border-radius:16px;backdrop-filter:blur(10px)}
-.slot{position:relative;height:38px;width:520px;margin:0 auto}
+.slot{position:relative;height:38px;width:440px;margin:0 auto}
 .slotcap{color:rgba(255,255,255,.8);font-size:17px;margin-top:34px;text-align:center}
 .slotcap b{font-family:var(--round);color:var(--amber);margin-right:8px}
 
@@ -187,7 +187,7 @@ body.one .scene{border-radius:0;box-shadow:none}
 
 <div class="board">
   <div class="head">
-    <div class="brand"><div class="logo"></div>
+    <div class="brand"><img src="icon/icon-1024.png" width="120" height="120" alt="" style="margin:-16px -8px -16px -16px">
       <div><h1>NotchBoard</h1><p>Your Mac's notch, turned into a live island · macOS 13+ · design board v1</p></div></div>
     <div class="meta"><b>SF Pro</b> text, <b>SF Pro Rounded</b> numbers · pure black island that melts into the notch<br>One colour per job: music pink, timer amber, events blue, alerts red, calm green<br>
       <div class="sw"><i style="background:#000"></i><i style="background:#FF7AB6"></i><i style="background:#FFB547"></i><i style="background:#5AA9FF"></i><i style="background:#7CF2C2"></i><i style="background:#B48CFF"></i><i style="background:#FF5E57"></i></div></div>
@@ -200,7 +200,7 @@ body.one .scene{border-radius:0;box-shadow:none}
       <div class="scene">
         <div class="wall"></div>
         <div class="menubar" style="justify-content:flex-start"><div class="l"><span class="apple"></span><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span></div></div>
-        <div style="position:absolute;top:130px;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr)">
+        <div style="position:absolute;top:130px;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr)">
           <div><div class="slot"><div class="island mini glow" style="width:300px">
               <div class="art"></div><div class="wave"><i style="height:8px"></i><i style="height:15px"></i><i style="height:11px"></i><i style="height:18px"></i><i style="height:7px"></i><i style="height:13px"></i></div></div></div>
             <div class="slotcap"><b>A</b>Music playing: cover left, live bars right</div></div>
@@ -213,10 +213,13 @@ body.one .scene{border-radius:0;box-shadow:none}
           <div><div class="slot"><div class="island mini glow" style="width:300px">
               <span style="font-size:13.5px;font-weight:600">☀️ 24°</span><span style="font-size:13px;font-weight:700;color:var(--g1);font-family:var(--round)">82%</span></div></div>
             <div class="slotcap"><b>D</b>Nothing going on: weather + battery</div></div>
+          <div><div class="slot"><div class="island mini glow" style="width:310px">
+              <span style="font-size:13px;font-weight:700;color:var(--amber);font-family:var(--round)">↓ 12M</span><span style="font-size:13px;font-weight:700;color:var(--g1);font-family:var(--round)">↑ 860K</span></div></div>
+            <div class="slotcap"><b>E</b>Or pick the network speed meter</div></div>
         </div>
-        <div class="pin"><div>Only one shows at a time, in this order: <b style="color:var(--amber)">Timer</b> › <b style="color:var(--blue)">Event soon</b> › <b style="color:var(--pink)">Music</b> › <b style="color:var(--g1)">Weather &amp; battery</b></div></div>
+        <div class="pin"><div>Only one shows at a time, in this order: <b style="color:var(--amber)">Timer</b> › <b style="color:var(--blue)">Event soon</b> › <b style="color:var(--pink)">Music</b> › <b style="color:var(--g1)">Weather &amp; battery or network speed</b></div></div>
       </div>
-      <div class="cap"><span class="no">01</span><b>Resting on the notch</b><span>Four collapsed states on either side of the camera; the most important one wins</span></div>
+      <div class="cap"><span class="no">01</span><b>Resting on the notch</b><span>Collapsed states on either side of the camera; the most important one wins</span></div>
     </div>
 
     <!-- 2 music -->

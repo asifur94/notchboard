@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:transparent}
+svg{display:block;width:1024px;height:1024px}
+</style></head><body>
+<!-- NotchBoard app icon, macOS grid: 824 px rounded square on a 1024 canvas -->
+<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1B2150"/>
+      <stop offset="1" stop-color="#2A1745"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.18" cy="1.05" r="0.75">
+      <stop offset="0" stop-color="#FF8A5B" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#FF8A5B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.9" cy="0.95" r="0.7">
+      <stop offset="0" stop-color="#7B5CFF" stop-opacity="1"/>
+      <stop offset="1" stop-color="#7B5CFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="art" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF7AB6"/>
+      <stop offset="0.55" stop-color="#8C5BFF"/>
+      <stop offset="1" stop-color="#2FD6A0"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.16"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="sq"><rect x="100" y="100" width="824" height="824" rx="186"/></clipPath>
+    <filter id="drop" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+    <filter id="islandShadow" x="-20%" y="-50%" width="140%" height="220%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#drop)">
+    <g clip-path="url(#sq)">
+      <rect x="100" y="100" width="824" height="824" fill="url(#bg)"/>
+      <rect x="100" y="100" width="824" height="824" fill="url(#glowA)"/>
+      <rect x="100" y="100" width="824" height="824" fill="url(#glowB)"/>
+      <!-- top sheen, under the island so the island stays pure black -->
+      <rect x="100" y="100" width="824" height="824" fill="url(#sheen)"/>
+      <!-- the island: flush with the top, concave ears, round bottom -->
+      <g filter="url(#islandShadow)">
+        <path d="M168 100
+                 Q216 100 216 148
+                 L216 384
+                 Q216 486 318 486
+                 L706 486
+                 Q808 486 808 384
+                 L808 148
+                 Q808 100 856 100 Z" fill="#000"/>
+      </g>
+      <!-- camera dot -->
+      <circle cx="512" cy="148" r="13" fill="#15172B"/>
+      <circle cx="512" cy="148" r="6" fill="#2A3160"/>
+      <!-- album cover -->
+      <rect x="286" y="222" width="164" height="164" rx="38" fill="url(#art)"/>
+      <!-- equalizer bars -->
+      <g fill="#FF7AB6">
+        <rect x="540" y="276" width="28" height="56" rx="14"/>
+        <rect x="588" y="236" width="28" height="136" rx="14"/>
+        <rect x="636" y="262" width="28" height="84" rx="14"/>
+        <rect x="684" y="216" width="28" height="176" rx="14"/>
+      </g>
+      <!-- progress line -->
+      <rect x="286" y="420" width="452" height="14" rx="7" fill="#fff" opacity="0.18"/>
+      <rect x="286" y="420" width="200" height="14" rx="7" fill="#fff"/>
+      <circle cx="486" cy="427" r="15" fill="#fff"/>
+    </g>
+    <rect x="101" y="101" width="822" height="822" rx="185" fill="none" stroke="#fff" stroke-opacity="0.12" stroke-width="2"/>
+  </g>
+</svg>
+</body></html>
