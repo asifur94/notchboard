@@ -37,6 +37,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # A release made by hand from the same tag is left as it is.
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "Release $GITHUB_REF_NAME already exists, nothing to do."; exit 0
+          fi
           gh release create "$GITHUB_REF_NAME" \
             "NotchBoard-${GITHUB_REF_NAME}.zip" "NotchBoard-${GITHUB_REF_NAME}.zip.sha256" \
             --title "NotchBoard $GITHUB_REF_NAME" \
